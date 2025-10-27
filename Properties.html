@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وسيط الشمال للعقار - شريككم الموثوق في التسويق العقاري</title>
+    <meta name="description" content="وسيط الشمال للعقار - شريككم الموثوق في التسويق العقاري بالرياض منذ 2009">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES
+           ============================================ */
+        :root {
+            --navy-dark: #0A2342;
+            --navy-medium: #1E3A5F;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #666666;
+            --gray-dark: #333333;
+            --light-gold: #F9F4E8;
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            font-family: 'Tajawal', 'GE SS Two', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+   PROPERTIES PAGE STYLES
+   ============================================ */
+
+/* Properties Hero Section */
+.properties-hero {
+    position: relative;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920');
+    background-size: cover;
+    background-position: center;
+}
+
+.properties-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 35, 66, 0.6);
+}
+
+.properties-hero-content {
+    position: relative;
+    z-index: 10;
+    color: var(--white);
+    max-width: 4xl;
+    padding: 0 1rem;
+}
+
+.properties-hero-title {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 1rem;
+}
+
+.properties-hero-subtitle {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+/* Filters Bar */
+.filters-bar {
+    height: 100px;
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.filters-bar .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.filter-item {
+    height: 45px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 16px;
+    color: var(--gray-dark);
+    background-color: var(--white);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.filter-item:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.filter-button {
+    background-color: var(--navy-dark);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    min-width: 100px;
+}
+
+.filter-button:hover {
+    background-color: var(--gold);
+    color: var(--navy-dark);
+    transform: translateY(-1px);
+}
+
+/* Properties Grid Section */
+.properties-grid-section {
+    background-color: var(--gray-light);
+    padding: 4rem 1rem;
+}
+
+.properties-grid-title {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.property-card-new {
+    width: 370px;
+    height: 450px;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.property-card-new:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.property-card-new .image-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.property-card-new .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.property-card-new:hover .image-container img {
+    transform: scale(1.05);
+}
+
+.property-tag-new {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 500;
+}
+
+.tag-sale-new {
+    background-color: var(--gold);
+}
+
+.tag-rent-new {
+    background-color: var(--navy-dark);
+}
+
+.property-card-new .details {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.property-name {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    margin-bottom: 0.5rem;
+}
+
+.property-location {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 16px;
+    color: var(--gray-medium);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.property-location i {
+    color: var(--gold);
+}
+
+.property-specs {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 15px;
+    color: var(--gray-medium);
+    margin-bottom: 1rem;
+}
+
+.property-price {
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.details-button {
+    background-color: transparent;
+    color: var(--navy-dark);
+    border: 2px solid var(--navy-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 150px;
+    height: 40px;
+}
+
+.details-button:hover {
+    background-color: var(--navy-dark);
+    color: var(--white);
+}
+
+/* Pagination Section */
+.pagination-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 2rem 1rem;
+    background-color: var(--gray-light);
+}
+
+.pagination-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--navy-dark);
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'GE SS Two', 'Tajawal', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.pagination-btn:hover {
+    transform: scale(1.05);
+}
+
+.pagination-btn.active {
+    background-color: var(--gold);
+    color: var(--navy-dark);
+}
+
+/* Responsive Design for Properties Page */
+@media (max-width: 768px) {
+    .properties-hero-title {
+        font-size: 32px;
+    }
+    
+    .properties-hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .properties-grid-title {
+        font-size: 24px;
+    }
+    
+    .filters-bar .container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 1rem;
+    }
+    
+    .filters-bar {
+        height: auto;
+        min-height: 100px;
+        padding: 1rem;
+    }
+    
+    .filter-item {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .property-card-new {
+        width: 100%;
+        max-width: 370px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination-section {
+        gap: 5px;
+    }
+    
+    .pagination-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+}
+        /* ============================================
+           HERO SECTIONS
+           ============================================ */
+        .hero-section {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-section.small {
+            height: 350px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10, 35, 66, 0.6), rgba(10, 35, 66, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            color: var(--white);
+            max-width: 4xl;
+            padding: 0 1rem;
+        }
+
+        .hero-title {
+            font-weight: 700;
+            font-size: 48px;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--gold);
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            border-radius: 0.375rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--navy-dark);
+            padding: 0.5rem 1.5rem;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--navy-dark);
+            border: 2px solid var(--navy-dark);
+            padding: 0.5rem 1.5rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--navy-dark);
+            color: var(--white);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+        }
+
+        .btn-outline-white:hover {
+            background-color: var(--white);
+            color: var(--navy-dark);
+        }
+
+        .btn-rounded {
+            border-radius: 9999px;
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+        .card {
+            background-color: var(--white);
+            border-radius: 0.75rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+        .section {
+            padding: 4rem 1.25rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--navy-dark);
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        /* ============================================
+           PROPERTIES SECTION
+           ============================================ */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .property-card {
+            width: 100%;
+            max-width: 380px;
+            justify-self: center;
+        }
+
+        .property-image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .property-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .tag-sale {
+            background-color: var(--gold);
+        }
+
+        .tag-rent {
+            background-color: var(--navy-dark);
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            width: 100%;
+            max-width: 350px;
+            height: 400px;
+            justify-self: center;
+        }
+
+        /* ============================================
+           AREAS MAP SECTION
+           ============================================ */
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--navy-medium) 0%, var(--navy-dark) 100%);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin: 0 auto;
+        }
+
+        .map-area {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .map-area:hover {
+            fill: rgba(212,175,55,0.6) !important;
+        }
+
+        /* ============================================
+           STATS SECTION
+           ============================================ */
+        .stat-circle {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-radius: 9999px;
+        }
+
+        /* ============================================
+           VALUES SECTION
+           ============================================ */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .values-card {
+            background-color: var(--navy-dark);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .values-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* ============================================
+           BLOG SECTION
+           ============================================ */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            width: 100%;
+            max-width: 370px;
+            height: 460px;
+            justify-self: center;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 16px;
+            color: var(--navy-dark);
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           FOOTER STYLES
+           ============================================ */
+        .top-footer-bar {
+            position: relative;
+        }
+
+        .footer-cta-btn:hover {
+            background-color: var(--white) !important;
+            color: var(--navy-dark) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .footer-heading {
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-link {
+            display: inline-block;
+            position: relative;
+        }
+
+        .footer-link:hover {
+            color: var(--gold) !important;
+            padding-right: 5px;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .bottom-footer-bar {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* ============================================
+           CONTACT PAGE STYLES
+           ============================================ */
+        .contact-info-card {
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .contact-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .bg-navy-dark { background-color: var(--navy-dark); }
+        .bg-navy-medium { background-color: var(--navy-medium); }
+        .bg-gold { background-color: var(--gold); }
+        .bg-light-gold { background-color: var(--light-gold); }
+        .bg-gray-light { background-color: var(--gray-light); }
+        
+        .text-navy-dark { color: var(--navy-dark); }
+        .text-gold { color: var(--gold); }
+        .text-gray-medium { color: var(--gray-medium); }
+        
+        .hover-gold:hover { color: var(--gold); }
+        
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .properties-grid,
+            .services-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+        }
+        
+    </style>
+</head>
+
+<body class="bg-white">
+<!-- ✅ Top Bar (Compact & Color Aligned) -->
+<div class="bg-navy-dark text-white text-xs sm:text-sm">
+  <div class="container mx-auto px-3 py-1.5 sm:py-2">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-3 text-center sm:text-right">
+      
+      <!-- 📞 Contact Info -->
+      <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2 sm:gap-3">
+        <a href="tel:0505374843" class="hover-gold transition-all flex items-center gap-1.5 sm:gap-2">
+          <i class="fas fa-phone text-[11px] sm:text-sm"></i>
+          <span>إدارة الأملاك: 0505374843</span>
+        </a>
+        <a href="tel:0552931991" class="hover-gold transition-all flex items-center gap-1.5 sm:gap-2">
+          <i class="fas fa-mobile-alt text-[11px] sm:text-sm"></i>
+          <span>التسويق والبيع: 0552931991</span>
+        </a>
+        <a href="tel:0550381727" class="hover-gold transition-all flex items-center gap-1.5 sm:gap-2">
+          <i class="fas fa-home text-[11px] sm:text-sm"></i>
+          <span>التأجير: 0550381727</span>
+        </a>
+      </div>
+
+      <!-- 🌐 Social Links -->
+      <div class="flex items-center gap-2 sm:gap-3 mt-1 sm:mt-0">
+        <a href="https://www.linkedin.com/in/wasetalshamal" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://x.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/966505374843" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Main Header -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-1.5 sm:py-2">
+    <div class="flex justify-between items-center">
+      
+      <!-- 🏢 Logo and Name -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 bg-navy-dark rounded flex items-center justify-center">
+          <i class="fas fa-building text-white text-base sm:text-xl"></i>
+        </div>
+        <div class="text-center sm:text-right">
+          <h1 class="text-navy-dark font-bold text-base sm:text-2xl">وسيط الشمال للعقار</h1>
+          <p class="text-gray-medium text-xs sm:text-sm font-light hidden xs:block">
+            شريككم الموثوق في التسويق العقاري
+          </p>
+        </div>
+      </div>
+
+      <!-- 🌐 Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+        <a href="./index.html" class="text-navy-dark hover-gold font-medium">الرئيسية</a>
+        <a href="./Aboutus.html" class="text-navy-dark hover-gold font-medium">من نحن</a>
+        <a href="./Service.html" class="text-navy-dark hover-gold font-medium">خدماتنا</a>
+        <a href="./Properties.html" class="text-navy-dark hover-gold font-medium">العقارات</a>
+        <a href="./Areas.html" class="text-navy-dark hover-gold font-medium">مناطقنا</a>
+        <a href="./Blog.html" class="text-navy-dark hover-gold font-medium">المدونة</a>
+        <a href="./Contact.html" class="text-navy-dark hover-gold font-medium">اتصل بنا</a>
+      </nav>
+
+      <!-- 🔍 Actions -->
+      <div class="flex items-center gap-3">
+        <button class="hidden sm:flex justify-center items-center bg-gray-100 hover:bg-gray-200 text-navy-dark rounded-full w-8 h-8 sm:w-9 sm:h-9 transition-all">
+          <i class="fas fa-search text-sm"></i>
+        </button>
+        <a href="./Contact.html" class="hidden sm:flex btn btn-primary text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg">اتصل بنا</a>
+
+        <!-- 📱 Mobile Menu -->
+        <button class="md:hidden text-navy-dark" id="mobileMenuBtn">
+          <i class="fas fa-bars text-lg sm:text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ✅ Info Bar (Aligned in Height & Color) -->
+<div class="bg-navy-medium text-white text-xs sm:text-sm">
+  <div class="container mx-auto px-4 py-1.5 sm:py-2 flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-3 text-center sm:text-right">
+    <div class="flex items-center justify-center sm:justify-start gap-2">
+      <i class="fas fa-map-marker-alt text-gold text-[13px] sm:text-sm"></i>
+      <span class="font-medium text-xs sm:text-sm">العارض - الرياض - السعودية</span>
+    </div>
+    <div class="flex flex-wrap justify-center sm:justify-end items-center gap-3 text-xs sm:text-sm">
+      <span class="text-gold"><i class="fas fa-home ml-2"></i>500+ عقار</span>
+      <span class="text-gold"><i class="fas fa-map-marked-alt ml-2"></i>20+ حي</span>
+      <span class="text-gold"><i class="fas fa-star ml-2"></i>تقييم 4.8/5</span>
+    </div>
+  </div>
+</div>
+<!-- ✅ Properties Hero Section -->
+ <!-- Properties Hero Section -->
+    <section class="properties-hero">
+        <div class="properties-hero-overlay"></div>
+        <div class="properties-hero-content">
+            <h1 class="properties-hero-title">عقاراتنا</h1>
+            <p class="properties-hero-subtitle">استكشف أحدث العقارات المتاحة لدينا في مختلف مناطق الرياض</p>
+        </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <section class="filters-bar">
+        <div class="container mx-auto flex justify-center items-center">
+            <select class="filter-item">
+                <option>🔍 نوع العقار</option>
+                <option>فيلا</option>
+                <option>شقة</option>
+                <option>أرض</option>
+                <option>استوديو</option>
+                <option>تجاري</option>
+            </select>
+            <select class="filter-item">
+                <option>📍 المنطقة</option>
+                <option>شمال الرياض</option>
+                <option>شرق الرياض</option>
+                <option>غرب الرياض</option>
+                <option>جنوب الرياض</option>
+            </select>
+            <input type="number" placeholder="من" class="filter-item">
+            <input type="number" placeholder="إلى" class="filter-item">
+            <input type="text" placeholder="م²" class="filter-item">
+            <button class="filter-item filter-button">بحث</button>
+        </div>
+    </section>
+
+    <!-- Properties Grid Section -->
+    <section class="properties-grid-section">
+        <div class="container mx-auto">
+            <h2 class="properties-grid-title">العقارات المتاحة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+                
+                <!-- Property Card 1 -->
+                <div class="property-card-new">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800" alt="فيلا النخيل الفاخرة">
+                        <span class="property-tag-new tag-sale-new">للبيع</span>
+                    </div>
+                    <div class="details">
+                        <h3 class="property-name">فيلا النخيل الفاخرة</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> الرياض - حي النخيل</p>
+                        <p class="property-specs">500م² | 5 غرف | 4 حمامات</p>
+                        <div class="flex justify-between items-center">
+                            <p class="property-price">2,500,000 ريال</p>
+                            <button class="details-button">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 -->
+                <div class="property-card-new">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" alt="شقة الرفيعة">
+                        <span class="property-tag-new tag-sale-new">للبيع</span>
+                    </div>
+                    <div class="details">
+                        <h3 class="property-name">شقة الرفيعة</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> الرياض - حي الرفيعة</p>
+                        <p class="property-specs">180م² | 3 غرف | 2 حمامات</p>
+                        <div class="flex justify-between items-center">
+                            <p class="property-price">850,000 ريال</p>
+                            <button class="details-button">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 -->
+                <div class="property-card-new">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" alt="أرض شمال الرياض">
+                        <span class="property-tag-new tag-sale-new">للبيع</span>
+                    </div>
+                    <div class="details">
+                        <h3 class="property-name">أرض شمال الرياض</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> الرياض - حي العارض</p>
+                        <p class="property-specs">600م²</p>
+                        <div class="flex justify-between items-center">
+                            <p class="property-price">1,200,000 ريال</p>
+                            <button class="details-button">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 4 -->
+                <div class="property-card-new">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800" alt="استوديو فندقي">
+                        <span class="property-tag-new tag-rent-new">للإيجار</span>
+                    </div>
+                    <div class="details">
+                        <h3 class="property-name">استوديو فندقي</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> الرياض - العليا</p>
+                        <p class="property-specs">70م² | 1 غرفة | 1 حمام</p>
+                        <div class="flex justify-between items-center">
+                            <p class="property-price">65,000 ريال</p>
+                            <button class="details-button">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagination Section -->
+    <section class="pagination-section">
+        <a href="#" class="pagination-btn active">1</a>
+        <a href="#" class="pagination-btn">2</a>
+        <a href="#" class="pagination-btn">3</a>
+        <a href="#" class="pagination-btn">»</a>
+    </section>
+
+
+ <!-- Contact CTA -->
+    <section class="section bg-navy-dark text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-white">ابدأ رحلتك العقارية معنا اليوم</h2>
+            <div class="flex flex-col md:flex-row gap-8 max-w-4xl mx-auto items-center">
+                <div class="flex-1 text-right space-y-4">
+                    <p class="flex items-center justify-end gap-3 text-lg">
+                        <span>0505374843</span>
+                        <i class="fas fa-phone text-gold"></i>
+                        <span>إدارة الأملاك:</span>
+                    </p>
+                    <p class="flex items-center justify-end gap-3 text-lg">
+                        <span>0552931991</span>
+                        <i class="fas fa-mobile-alt text-gold"></i>
+                        <span>التسويق والبيع:</span>
+                    </p>
+                    <p class="flex items-center justify-end gap-3 text-lg">
+                        <span>0550381727</span>
+                        <i class="fas fa-home text-gold"></i>
+                        <span>التأجير:</span>
+                    </p>
+                    <p class="flex items-center justify-end gap-3 text-lg">
+                        <span>العارض - الرياض - السعودية</span>
+                        <i class="fas fa-map-marker-alt text-gold"></i>
+                    </p>
+                </div>
+                
+                <div class="flex-1 flex justify-center">
+                    <a href="https://wa.me/966505374843?text=مرحباً%20أود%20الحصول%20على%20استشارة%20مجانية%20حول%20العقارات" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-rounded" style="width: 250px; height: 60px; font-size: 18px;">
+                        <span>💬</span>
+                        <span class="mr-2">اطلب استشارة مجانية الآن</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <!-- Top Footer Bar -->
+    
+
+    <!-- Main Footer -->
+    <footer class="bg-navy-medium text-white" style="padding: 4rem 0 2rem 0;">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                
+                <!-- Column 1: About Us -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">وسيط الشمال للعقار</h3>
+                    <p class="footer-text text-gray-300 leading-relaxed" style="font-size: 16px; line-height: 1.6; color: #CCCCCC;">
+                        وسيط الشمال شركة سعودية متخصصة في التسويق العقاري، البيع، التأجير، وإدارة الأملاك بخبرة تتجاوز 15 عامًا في خدمة عملائنا بأعلى معايير الاحترافية.
+                    </p>
+                </div>
+                
+              <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">روابط سريعة</h3>
+                    <ul class="footer-links space-y-3">
+                        <li><a href="./index.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">الرئيسية</a></li>
+                        <li><a href="./Aboutus.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">من نحن</a></li>
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">خدماتنا</a></li>
+                        <li><a href="./Properties.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">العقارات</a></li>
+                        <li><a href="./Areas.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">مناطقنا</a></li>
+                        <li><a href="./Blog.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">المدونة</a></li>
+                        <li><a href="./Contact.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Our Services -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">خدماتنا</h3>
+                    <ul class="footer-links space-y-3">
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">تسويق وبيع العقارات</a></li>
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">تأجير العقارات</a></li>
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">إدارة الأملاك</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4: Contact Info -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">تواصل معنا</h3>
+                    <ul class="footer-contact space-y-3">
+                        <li class="flex items-start gap-3" style="color: #DDDDDD; font-size: 16px;">
+                            <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                            <span>العارض – الرياض – السعودية</span>
+                        </li>
+                        <li class="flex flex-col gap-2">
+                            <div class="flex items-center gap-3" style="color: #DDDDDD; font-size: 16px;">
+                                <i class="fas fa-phone text-gold"></i>
+                                <span>الهاتف:</span>
+                            </div>
+                            <div class="mr-8 space-y-1 text-sm" style="color: #CCCCCC;">
+                                <p>إدارة الأملاك: <a href="tel:0505374843" class="hover-gold transition-all">0505374843</a></p>
+                                <p>التسويق والبيع: <a href="tel:0552931991" class="hover-gold transition-all">0552931991</a></p>
+                                <p>التأجير: <a href="tel:0550381727" class="hover-gold transition-all">0550381727</a></p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3" style="color: #DDDDDD; font-size: 16px;">
+                            <i class="fas fa-envelope text-gold"></i>
+                            <a href="mailto:info@wasitshamal.com" class="hover-gold transition-all">info@wasitshamal.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="border-t border-white/10 pt-8">
+                <div class="flex justify-center items-center gap-4">
+                    <a href="https://www.facebook.com/share/1GH8DVmbMM/" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="Facebook">
+                        <i class="fab fa-facebook-f" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="Instagram">
+                        <i class="fab fa-instagram" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://x.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="X (Twitter)">
+                        <i class="fab fa-twitter" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://youtube.com/@wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="YouTube">
+                        <i class="fab fa-youtube" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="TikTok">
+                        <i class="fab fa-tiktok" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://www.snapchat.com/@wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="Snapchat">
+                        <i class="fab fa-snapchat-ghost" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://wa.me/966505374843" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://linktr.ee/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="More Links">
+                        <i class="fas fa-link" style="font-size: 16px;"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white transition-all hover:bg-gold hover:text-navy-dark hover:scale-110" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in" style="font-size: 18px;"></i>
+                    </a>
+                </div>  
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="bottom-footer-bar" style="height: 60px; background-color: #081A33; border-top: 1px solid #D4AF37;">
+        <div class="container mx-auto px-4 h-full">
+            <div class="flex flex-col md:flex-row justify-between items-center h-full gap-4 text-sm">
+                <p class="text-center md:text-right" style="color: #CCCCCC; font-size: 14px;">
+                    © 2025 جميع الحقوق محفوظة – وسيط الشمال للعقار
+                </p>
+                <p class="text-center md:text-left" style="color: #D4AF37; font-size: 14px; font-weight: 500;">
+                    تصميم وتطوير: فريق وسيط الشمال التقني
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/966505374843" target="_blank" 
+       class="fixed bottom-6 left-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all z-50"
+       aria-label="تواصل عبر واتساب">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <button id="scrollToTop" 
+            class="fixed bottom-6 right-6 bg-navy-dark text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all z-50 opacity-0"
+            aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // NAVIGATION & SCROLLING
+        // ============================================
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-gold');
+                const href = link.getAttribute('href');
+                if (href === `#${current}`) {
+                    link.classList.add('text-gold');
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.style.opacity = '1';
+            } else {
+                scrollToTopBtn.style.opacity = '0';
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-full');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('shadow-lg');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('gap-4');
+        });
+
+        // ============================================
+        // AREAS MAP FUNCTIONALITY
+        // ============================================
+        
+        const areaData = {
+            north: { name: 'شمال الرياض', count: '120+ عقار' },
+            east: { name: 'شرق الرياض', count: '95+ عقار' },
+            west: { name: 'غرب الرياض', count: '110+ عقار' },
+            south: { name: 'جنوب الرياض', count: '85+ عقار' }
+        };
+
+        let currentArea = null;
+
+        // Map area click handlers
+        document.querySelectorAll('.map-area').forEach(area => {
+            area.addEventListener('click', function() {
+                const areaId = this.getAttribute('data-area');
+                showAreaDetails(areaId);
+            });
+        });
+
+        function showAreaDetails(areaId) {
+            currentArea = areaId;
+            const data = areaData[areaId];
+            
+            document.getElementById('areaName').textContent = data.name;
+            document.getElementById('areaCount').textContent = data.count;
+            
+            const detailsEl = document.getElementById('areaDetails');
+            detailsEl.classList.remove('hidden');
+            
+            // Highlight selected area
+            document.querySelectorAll('.map-area').forEach(area => {
+                if (area.getAttribute('data-area') === areaId) {
+                    area.style.fill = 'rgba(212,175,55,0.8)';
+                } else {
+                    area.style.fill = 'rgba(212,175,55,0.3)';
+                }
+            });
+        }
+
+        function hideAreaDetails() {
+            const areaDetails = document.getElementById('areaDetails');
+            areaDetails.classList.add('hidden');
+            currentArea = null;
+        }
+
+        // ============================================
+        // WHY CHOOSE US CIRCLE ROTATION
+        // ============================================
+        const whyChooseUsSection = document.getElementById('why-choose-us');
+        const featureCircles = document.querySelectorAll('.feature-circle');
+
+        const handleCircleScrollAnimation = () => {
+            if (!whyChooseUsSection) return;
+
+            const sectionTop = whyChooseUsSection.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+
+            if (sectionTop < windowHeight * 0.8) {
+                featureCircles.forEach((circle, index) => {
+                    if (!circle.style.transform || circle.style.transform === 'rotate(0deg)') {
+                        circle.style.transition = `transform 1.5s ease-out ${index * 0.15}s`;
+                        circle.style.transform = 'rotate(360deg)';
+                    }
+                });
+            } else {
+                featureCircles.forEach(circle => {
+                    if (circle.style.transform === 'rotate(360deg)') {
+                        circle.style.transition = 'transform 0.5s ease-out';
+                        circle.style.transform = 'rotate(0deg)';
+                    }
+                });
+            }
+        };
+        
+        window.addEventListener('scroll', handleCircleScrollAnimation);
+
+
+        // ============================================
+        // CONTACT FORM SUBMISSION
+        // ============================================
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Validate
+            if (!formData.fullName || !formData.email || !formData.subject || !formData.message) {
+                alert('الرجاء ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Show success message
+            alert(`شكراً لك ${formData.fullName}!\n\nتم إرسال رسالتك بنجاح.\nسنتواصل معك قريباً على البريد الإلكتروني: ${formData.email}`);
+            
+            // Reset form
+            this.reset();
+            
+            console.log('Form submitted:', formData);
+        });
+
+        // ============================================
+        // ANIMATIONS & SCROLL EFFECTS
+        // ============================================
+        
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0.95';
+            section.style.transform = 'translateY(10px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        
+        // Handle search button click
+        document.querySelectorAll('.btn').forEach(btn => {
+            if (btn.querySelector('.fa-search')) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('ستتوفر ميزة البحث قريباً!\nيمكنكم التواصل معنا مباشرة للاستفسار عن العقارات.');
+                });
+            }
+        });
+
+        // Handle property detail buttons
+        document.querySelectorAll('.property-card .btn').forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                const propertyNames = ['فيلا النخبة', 'شقة الأفق', 'أرض المستقبل'];
+                const name = propertyNames[index] || 'العقار';
+                alert(`عرض تفاصيل ${name}...\nسيتم توجيهك لصفحة التفاصيل الكاملة!`);
+            });
+        });
+
+        // Handle blog article buttons
+        document.querySelectorAll('.blog-card .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('سيتم توجيهك لصفحة المقال الكامل قريباً!');
+            });
+        });
+
+        // ============================================
+        // ERROR HANDLING & PERFORMANCE
+        // ============================================
+        
+        // Global error handler
+        window.addEventListener('error', function(e) {
+            console.error('Website Error:', e.error);
+        });
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            const loadTime = performance.now();
+            console.log(`⚡ Page loaded in ${Math.round(loadTime)}ms`);
+            
+            // Log success
+            console.log('🏢 وسيط الشمال للعقار - الموقع جاهز للعمل!');
+            console.log('📅 Date: October 20, 2025');
+            console.log('✅ All sections loaded successfully');
+            console.log('🚀 Website ready for production!');
+        });
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set first category as active
+            const firstCategoryBtn = document.querySelector('.category-btn');
+            if (firstCategoryBtn) {
+                firstCategoryBtn.classList.add('active');
+            }
+            
+            // Initialize any third-party libraries here if needed
+            console.log('🎉 Website initialized successfully!');
+        });
+    </script>
+</body>
+</html>

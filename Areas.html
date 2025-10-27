@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وسيط الشمال للعقار - مناطقنا</title>
+    <meta name="description" content="نغطي أبرز أحياء ومناطق الرياض لتلبية احتياجاتكم العقارية">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS VARIABLES
+           ============================================ */
+        :root {
+            --navy-dark: #0A2342;
+            --navy-medium: #1E3A5F;
+            --gold: #D4AF37;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #666666;
+            --gray-dark: #333333;
+            --light-gold: #F9F4E8;
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            font-family: 'Tajawal', 'GE SS Two', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           HEADER & FOOTER STYLES
+           ============================================ */
+        .top-bar {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            font-size: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .top-bar {
+                font-size: 0.875rem;
+            }
+        }
+
+        .top-bar a {
+            transition: all 0.3s ease;
+        }
+
+        .top-bar a:hover {
+            color: var(--gold);
+        }
+
+        .main-header {
+            background-color: var(--white);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .info-bar {
+            background-color: var(--navy-medium);
+            color: var(--white);
+            font-size: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .info-bar {
+                font-size: 0.875rem;
+            }
+        }
+
+        .btn {
+            border-radius: 0.375rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--navy-dark);
+            padding: 0.5rem 1.5rem;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .hover-gold:hover {
+            color: var(--gold);
+        }
+
+        /* ============================================
+           AREAS PAGE SPECIFIC STYLES
+           ============================================ */
+        .areas-hero {
+            position: relative;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1605647540924-852290f6b0d5?w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .areas-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 35, 66, 0.6);
+        }
+
+        .interactive-map {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--navy-medium) 0%, var(--navy-dark) 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            margin: 0 auto;
+        }
+
+        .map-area {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            fill: rgba(30, 58, 95, 0.8);
+            stroke: var(--gold);
+            stroke-width: 2;
+        }
+
+        .map-area:hover {
+            fill: rgba(212, 175, 55, 0.8) !important;
+            transform: scale(1.02);
+        }
+
+        .map-area.active {
+            fill: var(--gold) !important;
+        }
+
+        .area-popup {
+            position: absolute;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            min-width: 250px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .area-popup.active {
+            display: block;
+            animation: popupFadeIn 0.3s ease;
+        }
+
+        @keyframes popupFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .area-popup h3 {
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-weight: bold;
+            font-size: 20px;
+            color: var(--navy-dark);
+            margin-bottom: 10px;
+        }
+
+        .area-popup p {
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-size: 16px;
+            color: var(--gray-dark);
+            margin-bottom: 15px;
+        }
+
+        .area-popup button {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--gold);
+            color: var(--navy-dark);
+            border: none;
+            border-radius: 8px;
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .area-popup button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .area-card {
+            width: 270px;
+            height: 350px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .area-card img {
+            width: 270px;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .area-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .area-card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .area-card h3 {
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-weight: bold;
+            font-size: 20px;
+            color: var(--navy-dark);
+            margin-bottom: 10px;
+        }
+
+        .area-card p {
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .area-card button {
+            width: 140px;
+            height: 40px;
+            background-color: transparent;
+            color: var(--navy-dark);
+            border: 2px solid var(--navy-dark);
+            border-radius: 8px;
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .area-card button:hover {
+            background-color: var(--navy-dark);
+            color: var(--white);
+        }
+
+        .stat-box {
+            width: 220px;
+            height: 180px;
+            background-color: var(--navy-dark);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-box .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box .number {
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .stat-box .label {
+            font-family: 'GE SS Two', 'Tajawal', sans-serif;
+            font-size: 16px;
+            color: var(--white);
+        }
+
+        /* ============================================
+           FOOTER STYLES
+           ============================================ */
+        .footer {
+            background-color: var(--navy-medium);
+            color: var(--white);
+        }
+
+        .footer-heading {
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-link {
+            display: inline-block;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--gold) !important;
+            padding-right: 5px;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .footer-social-icon:hover {
+            background-color: var(--gold) !important;
+            color: var(--navy-dark) !important;
+            transform: scale(1.1);
+        }
+
+        .bottom-footer-bar {
+            background-color: #081A33;
+            border-top: 1px solid var(--gold);
+            height: 60px;
+        }
+
+        /* ============================================
+           FLOATING BUTTONS
+           ============================================ */
+        .floating-btn {
+            position: fixed;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            bottom: 1.5rem;
+            left: 1.5rem;
+        }
+
+        .scroll-top-btn {
+            background-color: var(--navy-dark);
+            color: white;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            opacity: 0;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .bg-navy-dark { background-color: var(--navy-dark); }
+        .bg-navy-medium { background-color: var(--navy-medium); }
+        .bg-gold { background-color: var(--gold); }
+        .bg-light-gold { background-color: var(--light-gold); }
+        .bg-gray-light { background-color: var(--gray-light); }
+        
+        .text-navy-dark { color: var(--navy-dark); }
+        .text-gold { color: var(--gold); }
+        .text-gray-medium { color: var(--gray-medium); }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .areas-hero {
+                height: 250px;
+            }
+            
+            .interactive-map {
+                height: 350px;
+            }
+
+            .area-card {
+                width: 100%;
+                max-width: 270px;
+            }
+
+            .stat-box {
+                width: 100%;
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- ✅ Top Bar (Compact & Color Aligned) -->
+    <div class="top-bar">
+        <div class="container mx-auto px-3 py-1.5 sm:py-2">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-3 text-center sm:text-right">
+                
+                <!-- 📞 Contact Info -->
+                <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2 sm:gap-3">
+                    <a href="tel:0505374843" class="hover-gold transition-all flex items-center gap-1.5 sm:gap-2">
+                        <i class="fas fa-phone text-[11px] sm:text-sm"></i>
+                        <span>إدارة الأملاك: 0505374843</span>
+                    </a>
+                    <a href="tel:0552931991" class="hover-gold transition-all flex items-center gap-1.5 sm:gap-2">
+                        <i class="fas fa-mobile-alt text-[11px] sm:text-sm"></i>
+                        <span>التسويق والبيع: 0552931991</span>
+                    </a>
+                    <a href="tel:0550381727" class="hover-gold transition-all flex items-center gap-1.5 sm:gap-2">
+                        <i class="fas fa-home text-[11px] sm:text-sm"></i>
+                        <span>التأجير: 0550381727</span>
+                    </a>
+                </div>
+
+                <!-- 🌐 Social Links -->
+                <div class="flex items-center gap-2 sm:gap-3 mt-1 sm:mt-0">
+                    <a href="https://www.linkedin.com/in/wasetalshamal" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://x.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.instagram.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/966505374843" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-white text-[12px] sm:text-sm">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Main Header -->
+    <header class="main-header">
+        <div class="container mx-auto px-4 py-1.5 sm:py-2">
+            <div class="flex justify-between items-center">
+                
+                <!-- 🏢 Logo and Name -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 bg-navy-dark rounded flex items-center justify-center">
+                        <i class="fas fa-building text-white text-base sm:text-xl"></i>
+                    </div>
+                    <div class="text-center sm:text-right">
+                        <h1 class="text-navy-dark font-bold text-base sm:text-2xl">وسيط الشمال للعقار</h1>
+                        <p class="text-gray-medium text-xs sm:text-sm font-light hidden xs:block">
+                            شريككم الموثوق في التسويق العقاري
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 🌐 Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                    <a href="./index.html" class="text-navy-dark hover-gold font-medium">الرئيسية</a>
+                    <a href="./Aboutus.html" class="text-navy-dark hover-gold font-medium">من نحن</a>
+                    <a href="./Service.html" class="text-navy-dark hover-gold font-medium">خدماتنا</a>
+                    <a href="./Properties.html" class="text-navy-dark hover-gold font-medium">العقارات</a>
+                    <a href="./Areas.html" class="text-navy-dark hover-gold font-medium">مناطقنا</a>
+                    <a href="./Blog.html" class="text-navy-dark hover-gold font-medium">المدونة</a>
+                    <a href="./Contact.html" class="text-navy-dark hover-gold font-medium">اتصل بنا</a>
+                </nav>
+
+                <!-- 🔍 Actions -->
+                <div class="flex items-center gap-3">
+                    <button class="hidden sm:flex justify-center items-center bg-gray-100 hover:bg-gray-200 text-navy-dark rounded-full w-8 h-8 sm:w-9 sm:h-9 transition-all">
+                        <i class="fas fa-search text-sm"></i>
+                    </button>
+                    <a href="./Contact.html" class="hidden sm:flex btn btn-primary text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg">اتصل بنا</a>
+
+                    <!-- 📱 Mobile Menu -->
+                    <button class="md:hidden text-navy-dark" id="mobileMenuBtn">
+                        <i class="fas fa-bars text-lg sm:text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ✅ Info Bar (Aligned in Height & Color) -->
+    <div class="info-bar">
+        <div class="container mx-auto px-4 py-1.5 sm:py-2 flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-3 text-center sm:text-right">
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+                <i class="fas fa-map-marker-alt text-gold text-[13px] sm:text-sm"></i>
+                <span class="font-medium text-xs sm:text-sm">العارض - الرياض - السعودية</span>
+            </div>
+            <div class="flex flex-wrap justify-center sm:justify-end items-center gap-3 text-xs sm:text-sm">
+                <span class="text-gold"><i class="fas fa-home ml-2"></i>500+ عقار</span>
+                <span class="text-gold"><i class="fas fa-map-marked-alt ml-2"></i>20+ حي</span>
+                <span class="text-gold"><i class="fas fa-star ml-2"></i>تقييم 4.8/5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Areas Hero Section -->
+    <section class="areas-hero">
+        <div class="areas-hero-overlay"></div>
+        <div class="relative z-10 text-white px-4">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="font-family: 'GE SS Two', 'Tajawal', sans-serif;">مناطق تغطيتنا</h1>
+            <p class="text-lg sm:text-xl" style="color: var(--gold); font-family: 'GE SS Two', 'Tajawal', sans-serif;">نغطي أبرز أحياء ومناطق الرياض لتلبية احتياجاتكم العقارية</p>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="interactive-map">
+                <svg class="w-full h-full" viewBox="0 0 800 400" id="interactiveMap">
+                    <!-- North Area -->
+                    <polygon points="200,80 600,80 500,200 300,200" 
+                             class="map-area" 
+                             data-area="north"
+                             data-name="شمال الرياض"
+                             data-properties="120+ عقار متوفر"/>
+                    
+                    <!-- East Area -->
+                    <polygon points="500,200 600,80 750,200 650,320" 
+                             class="map-area" 
+                             data-area="east"
+                             data-name="شرق الرياض"
+                             data-properties="95+ عقار متوفر"/>
+                    
+                    <!-- West Area -->
+                    <polygon points="300,200 200,80 50,200 150,320" 
+                             class="map-area" 
+                             data-area="west"
+                             data-name="غرب الرياض"
+                             data-properties="110+ عقار متوفر"/>
+                    
+                    <!-- South Area -->
+                    <polygon points="300,200 500,200 600,320 200,320" 
+                             class="map-area" 
+                             data-area="south"
+                             data-name="جنوب الرياض"
+                             data-properties="85+ عقار متوفر"/>
+                    
+                    <!-- Labels -->
+                    <text x="400" y="130" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="bold" font-family="Tajawal">شمال</text>
+                    <text x="600" y="200" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="bold" font-family="Tajawal">شرق</text>
+                    <text x="200" y="200" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="bold" font-family="Tajawal">غرب</text>
+                    <text x="400" y="280" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="bold" font-family="Tajawal">جنوب</text>
+                </svg>
+
+                <!-- Popup -->
+                <div id="areaPopup" class="area-popup">
+                    <h3 id="popupTitle"></h3>
+                    <p id="popupProperties"></p>
+                    <button onclick="viewAreaProperties()">عرض العقارات</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Areas List Section -->
+    <section class="py-16 bg-gray-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center text-3xl font-bold mb-12 text-navy-dark" style="font-family: 'GE SS Two', 'Tajawal', sans-serif;">نغطي أهم مناطق الرياض العقارية</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
+                
+                <!-- Area Card 1 -->
+                <div class="area-card">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400" alt="شمال الرياض">
+                    <div class="area-card-content">
+                        <h3>شمال الرياض</h3>
+                        <p>120+ عقار متوفر</p>
+                        <button onclick="viewProperties('north')">عرض العقارات</button>
+                    </div>
+                </div>
+
+                <!-- Area Card 2 -->
+                <div class="area-card">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400" alt="شرق الرياض">
+                    <div class="area-card-content">
+                        <h3>شرق الرياض</h3>
+                        <p>95+ عقار متوفر</p>
+                        <button onclick="viewProperties('east')">عرض العقارات</button>
+                    </div>
+                </div>
+
+                <!-- Area Card 3 -->
+                <div class="area-card">
+                    <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=400" alt="غرب الرياض">
+                    <div class="area-card-content">
+                        <h3>غرب الرياض</h3>
+                        <p>110+ عقار متوفر</p>
+                        <button onclick="viewProperties('west')">عرض العقارات</button>
+                    </div>
+                </div>
+
+                <!-- Area Card 4 -->
+                <div class="area-card">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400" alt="جنوب الرياض">
+                    <div class="area-card-content">
+                        <h3>جنوب الرياض</h3>
+                        <p>85+ عقار متوفر</p>
+                        <button onclick="viewProperties('south')">عرض العقارات</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Statistics Section -->
+    <section class="py-16 bg-navy-medium">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center text-3xl font-bold mb-12 text-white" style="font-family: 'GE SS Two', 'Tajawal', sans-serif;">أرقام تغطيتنا تتحدث عنا</h2>
+            
+            <div class="flex flex-wrap justify-center items-center gap-8">
+                
+                <!-- Stat 1 -->
+                <div class="stat-box">
+                    <div class="icon">🏠</div>
+                    <div class="number">500+</div>
+                    <div class="label">عدد العقارات</div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-box">
+                    <div class="icon">🏘</div>
+                    <div class="number">20+</div>
+                    <div class="label">عدد الأحياء</div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-box">
+                    <div class="icon">🤝</div>
+                    <div class="number">1000+</div>
+                    <div class="label">عملاء راضون</div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="stat-box">
+                    <div class="icon">⏱️</div>
+                    <div class="number">15+</div>
+                    <div class="label">سنوات الخبرة</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gold">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-navy-dark" style="font-family: 'GE SS Two', 'Tajawal', sans-serif;">هل ترغب بمعرفة المزيد عن منطقتك؟</h2>
+            <a href="./Contact.html" class="inline-flex items-center justify-center px-12 py-4 rounded-full text-lg font-medium transition-all hover:scale-105 hover:shadow-xl bg-navy-dark text-white" style="font-family: 'GE SS Two', 'Tajawal', sans-serif;">
+                <i class="fas fa-phone ml-2"></i>
+                تواصل معنا الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                
+                <!-- Column 1: About Us -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">وسيط الشمال للعقار</h3>
+                    <p class="text-gray-300 leading-relaxed" style="font-size: 16px; line-height: 1.6;">
+                        وسيط الشمال شركة سعودية متخصصة في التسويق العقاري، البيع، التأجير، وإدارة الأملاك بخبرة تتجاوز 15 عامًا في خدمة عملائنا بأعلى معايير الاحترافية.
+                    </p>
+                </div>
+                
+               <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">روابط سريعة</h3>
+                    <ul class="footer-links space-y-3">
+                        <li><a href="./index.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">الرئيسية</a></li>
+                        <li><a href="./Aboutus.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">من نحن</a></li>
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">خدماتنا</a></li>
+                        <li><a href="./Properties.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">العقارات</a></li>
+                        <li><a href="./Areas.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">مناطقنا</a></li>
+                        <li><a href="./Blog.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">المدونة</a></li>
+                        <li><a href="./Contact.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Our Services -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">خدماتنا</h3>
+                    <ul class="footer-links space-y-3">
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">تسويق وبيع العقارات</a></li>
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">تأجير العقارات</a></li>
+                        <li><a href="./Service.html" class="footer-link transition-all" style="color: #DDDDDD; font-size: 16px;">إدارة الأملاك</a></li>
+                    </ul>
+                </div>
+                
+                
+                <!-- Column 4: Contact Info -->
+                <div class="footer-column">
+                    <h3 class="footer-heading text-white font-bold text-xl mb-6">تواصل معنا</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-gray-300" style="font-size: 16px;">
+                            <i class="fas fa-map-marker-alt text-gold mt-1"></i>
+                            <span>العارض – الرياض – السعودية</span>
+                        </li>
+                        <li class="flex flex-col gap-2">
+                            <div class="flex items-center gap-3 text-gray-300" style="font-size: 16px;">
+                                <i class="fas fa-phone text-gold"></i>
+                                <span>الهاتف:</span>
+                            </div>
+                            <div class="mr-8 space-y-1 text-sm text-gray-300">
+                                <p>إدارة الأملاك: <a href="tel:0505374843" class="hover-gold transition-all">0505374843</a></p>
+                                <p>التسويق والبيع: <a href="tel:0552931991" class="hover-gold transition-all">0552931991</a></p>
+                                <p>التأجير: <a href="tel:0550381727" class="hover-gold transition-all">0550381727</a></p>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300" style="font-size: 16px;">
+                            <i class="fas fa-envelope text-gold"></i>
+                            <a href="mailto:info@wasitshamal.com" class="hover-gold transition-all">info@wasitshamal.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="border-t border-white/10 pt-8">
+                <div class="flex justify-center items-center gap-4">
+                    <a href="https://www.facebook.com/share/1GH8DVmbMM/" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="Facebook">
+                        <i class="fab fa-facebook-f" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="Instagram">
+                        <i class="fab fa-instagram" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://x.com/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="X (Twitter)">
+                        <i class="fab fa-twitter" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://youtube.com/@wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="YouTube">
+                        <i class="fab fa-youtube" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="TikTok">
+                        <i class="fab fa-tiktok" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://www.snapchat.com/@wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="Snapchat">
+                        <i class="fab fa-snapchat-ghost" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://wa.me/966505374843" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp" style="font-size: 18px;"></i>
+                    </a>
+
+                    <a href="https://linktr.ee/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="More Links">
+                        <i class="fas fa-link" style="font-size: 16px;"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/wasetalshamal" target="_blank" rel="noopener noreferrer" class="footer-social-icon w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in" style="font-size: 18px;"></i>
+                    </a>
+                </div>  
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="bottom-footer-bar">
+        <div class="container mx-auto px-4 h-full">
+            <div class="flex flex-col md:flex-row justify-between items-center h-full gap-4 text-sm">
+                <p class="text-center md:text-right text-gray-300" style="font-size: 14px;">
+                    © 2025 جميع الحقوق محفوظة – وسيط الشمال للعقار
+                </p>
+                <p class="text-center md:text-left text-gold" style="font-size: 14px; font-weight: 500;">
+                    تصميم وتطوير: فريق وسيط الشمال التقني
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/966505374843" target="_blank" 
+       class="floating-btn whatsapp-btn"
+       aria-label="تواصل عبر واتساب">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <button id="scrollToTop" 
+            class="floating-btn scroll-top-btn"
+            aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-full');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('shadow-lg');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('gap-4');
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.style.opacity = '1';
+            } else {
+                scrollToTopBtn.style.opacity = '0';
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Interactive Map
+        const mapAreas = document.querySelectorAll('.map-area');
+        const popup = document.getElementById('areaPopup');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupProperties = document.getElementById('popupProperties');
+        let currentArea = null;
+
+        mapAreas.forEach(area => {
+            area.addEventListener('click', function(e) {
+                // Remove active class from all areas
+                mapAreas.forEach(a => a.classList.remove('active'));
+                
+                // Add active class to clicked area
+                this.classList.add('active');
+                
+                // Get area data
+                const areaName = this.getAttribute('data-name');
+                const properties = this.getAttribute('data-properties');
+                currentArea = this.getAttribute('data-area');
+                
+                // Update popup content
+                popupTitle.textContent = areaName;
+                popupProperties.textContent = properties;
+                
+                // Position popup
+                const svgRect = document.getElementById('interactiveMap').getBoundingClientRect();
+                const areaRect = this.getBoundingClientRect();
+                
+                popup.style.left = (areaRect.left - svgRect.left + areaRect.width / 2 - 125) + 'px';
+                popup.style.top = (areaRect.top - svgRect.top + areaRect.height / 2 - 80) + 'px';
+                
+                // Show popup
+                popup.classList.add('active');
+            });
+
+            area.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.fill = 'rgba(212, 175, 55, 0.6)';
+                }
+            });
+
+            area.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.fill = 'rgba(30, 58, 95, 0.8)';
+                }
+            });
+        });
+
+        // Close popup when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.map-area') && !e.target.closest('.area-popup')) {
+                popup.classList.remove('active');
+                mapAreas.forEach(a => {
+                    a.classList.remove('active');
+                    a.style.fill = 'rgba(30, 58, 95, 0.8)';
+                });
+            }
+        });
+
+        // View area properties function
+        function viewAreaProperties() {
+            if (currentArea) {
+                window.location.href = `properties.html?area=${currentArea}`;
+            }
+        }
+
+        // View properties by area
+        function viewProperties(area) {
+            window.location.href = `properties.html?area=${area}`;
+        }
+
+        // Console log for development
+        console.log('🗺️ Areas page loaded successfully');
+        console.log('📍 Interactive map ready');
+    </script>
+</body>
+</html>
